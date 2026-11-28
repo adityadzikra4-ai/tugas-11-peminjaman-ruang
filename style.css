@@ -1,0 +1,166 @@
+/* ========== WARNA & TEMA ========== */
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#eef2f5; --surface:#fff; --ink:#12202b; --muted:#5b6b78; --line:#d5dde3;
+  --accent:#0b5cff; --accent-ink:#fff;
+  --ok:#0f8a5f; --okbg:#dff4ea;
+  --wait:#a35f00; --waitbg:#fdf0d5;
+  --bad:#c2332b; --badbg:#fbe4e2;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e161d; --surface:#16212a; --ink:#e8eef3; --muted:#98a8b5; --line:#2a3945;
+    --accent:#5b8cff; --accent-ink:#06142e;
+    --ok:#4cd39b; --okbg:#10382b;
+    --wait:#f0b455; --waitbg:#3b2c10;
+    --bad:#ff857c; --badbg:#431c19;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e161d; --surface:#16212a; --ink:#e8eef3; --muted:#98a8b5; --line:#2a3945;
+  --accent:#5b8cff; --accent-ink:#06142e;
+  --ok:#4cd39b; --okbg:#10382b;
+  --wait:#f0b455; --waitbg:#3b2c10;
+  --bad:#ff857c; --badbg:#431c19;
+  color-scheme:dark;
+}
+
+/* ========== DASAR ========== */
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:400 15px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.2}
+
+/* ========== TOMBOL, KARTU, FORM ========== */
+.btn{
+  background:var(--accent); color:var(--accent-ink); border:0;
+  border-radius:8px; padding:10px 16px; font-weight:700; cursor:pointer;
+}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn.ok{background:var(--ok);color:#fff}
+.btn.bad{background:var(--bad);color:#fff}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+label{display:block;font-weight:700;font-size:13px;margin:0 0 4px}
+input,select,textarea{
+  width:100%; background:var(--bg); border:1px solid var(--line);
+  border-radius:8px; padding:9px 10px;
+}
+.field{margin-bottom:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* ========== HALAMAN LOGIN ========== */
+.login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.hero{
+  background:#0a1f33; color:#eaf2fa; padding:48px;
+  display:flex; flex-direction:column; justify-content:flex-end; gap:20px;
+}
+.hero h1{font-size:clamp(34px,5vw,56px);font-weight:800;letter-spacing:-.02em;max-width:11ch}
+.hero p{max-width:38ch;color:#a9c0d4;margin:0}
+.strip{display:flex;height:34px;border:1px solid #2c4a66;border-radius:6px;overflow:hidden;max-width:420px}
+.strip i{display:block;height:100%}
+.login-box{display:flex;align-items:center;justify-content:center;padding:32px}
+.login-box .card{width:100%;max-width:380px}
+.demo{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.err{color:var(--bad);font-size:13px;margin:0 0 10px;min-height:1em}
+
+/* ========== HEADER & NOTIFIKASI ========== */
+header.top{
+  display:flex; align-items:center; gap:12px; padding:12px 24px;
+  background:var(--surface); border-bottom:1px solid var(--line);
+  position:sticky; top:env(safe-area-inset-top,0px); z-index:5;
+}
+header.top h2{font-size:17px;flex:1}
+.who{font-size:13px;color:var(--muted)}
+.bellwrap{position:relative}
+.badge{
+  position:absolute; top:-6px; right:-6px; background:var(--bad); color:#fff;
+  border-radius:99px; font-size:11px; min-width:18px; height:18px;
+  display:grid; place-items:center; font-weight:700;
+}
+.panel{
+  position:absolute; right:0; top:44px; width:min(340px,86vw); max-height:360px;
+  overflow:auto; background:var(--surface); border:1px solid var(--line);
+  border-radius:12px; box-shadow:0 12px 32px rgba(0,0,0,.18); padding:8px;
+}
+.panel .n{padding:9px 10px;border-radius:8px;font-size:13px}
+.panel .n.new{background:var(--waitbg)}
+.panel .n small{display:block;color:var(--muted)}
+
+/* ========== LAYOUT UTAMA ========== */
+main{
+  max-width:1100px; margin:0 auto; padding:24px;
+  display:grid; grid-template-columns:minmax(300px,380px) 1fr;
+  gap:20px; align-items:start;
+}
+.span{grid-column:1/-1}
+
+/* ========== TIMELINE JADWAL ========== */
+.tl{
+  position:relative; height:56px; background:var(--bg);
+  border:1px solid var(--line); border-radius:8px; overflow:hidden;
+}
+.tl .tick{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line)}
+.tl .blk{
+  position:absolute; top:6px; bottom:6px; border-radius:5px; font-size:11px;
+  padding:3px 6px; overflow:hidden; white-space:nowrap; font-weight:700;
+}
+.blk.approved{background:var(--okbg);color:var(--ok);border:1px solid var(--ok)}
+.blk.pending{background:var(--waitbg);color:var(--wait);border:1px dashed var(--wait)}
+.blk.prev{background:transparent;border:2px solid var(--accent);color:var(--accent);top:2px;bottom:2px}
+.blk.prev.conflict{border-color:var(--bad);color:var(--bad)}
+.hours{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:10px;flex-wrap:wrap}
+
+/* ========== PESAN VALIDASI ========== */
+.hint{font-size:13px;margin-top:10px;padding:9px 12px;border-radius:8px}
+.hint.good{background:var(--okbg);color:var(--ok)}
+.hint.warn{background:var(--badbg);color:var(--bad)}
+
+/* ========== TABEL DAFTAR ========== */
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+th{text-align:left;font-size:13px;color:var(--muted);font-weight:700;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.st{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700}
+.st.approved{background:var(--okbg);color:var(--ok)}
+.st.pending{background:var(--waitbg);color:var(--wait)}
+.st.rejected,.st.cancelled{background:var(--badbg);color:var(--bad)}
+.empty{color:var(--muted);padding:18px 0}
+
+/* ========== TOAST NOTIFIKASI ========== */
+#toasts{
+  position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  display:flex; flex-direction:column; gap:8px; z-index:20;
+  max-width:min(360px,calc(100vw - 32px));
+}
+.toast{
+  background:var(--ink); color:var(--bg); padding:12px 14px; border-radius:10px;
+  font-size:14px; box-shadow:0 8px 24px rgba(0,0,0,.25); border-left:5px solid var(--accent);
+}
+.toast.ok{border-left-color:var(--ok)}
+.toast.err{border-left-color:var(--bad)}
+.toast.warn{border-left-color:var(--wait)}
+
+/* ========== RESPONSIF HP ========== */
+@media (max-width:800px){
+  .login{grid-template-columns:1fr}
+  .hero{padding:28px;min-height:260px}
+  main{grid-template-columns:1fr;padding:16px}
+  header.top{padding:10px 14px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .toast{animation:in .25s ease-out}
+  @keyframes in{from{transform:translateY(10px);opacity:0}}
+}

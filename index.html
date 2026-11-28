@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Peminjaman Ruang Lab</title>
+<script src="script.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ========== HALAMAN LOGIN ========== -->
+<section id="login" class="login" hidden>
+  <div class="hero">
+    <div class="strip" aria-hidden="true">
+      <i style="flex:3;background:#1d6b52"></i>
+      <i style="flex:2;background:#0b5cff"></i>
+      <i style="flex:1;background:#a35f00"></i>
+      <i style="flex:4;background:#13324f"></i>
+      <i style="flex:2;background:#1d6b52"></i>
+    </div>
+    <h1>Pinjam lab tanpa bentrok.</h1>
+    <p>Pilih lab, tanggal, dan jam. Sistem langsung mengecek jadwal yang sudah terisi.</p>
+  </div>
+  <div class="login-box">
+    <form class="card" id="loginForm" autocomplete="on">
+      <h2 style="margin-bottom:16px">Masuk</h2>
+      <div class="field">
+        <label for="lu">Nama pengguna</label>
+        <input id="lu" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="lp">Kata sandi</label>
+        <input id="lp" type="password" autocomplete="current-password" required>
+      </div>
+      <p class="err" id="lerr" role="alert"></p>
+      <button class="btn" style="width:100%">Masuk</button>
+      <div class="demo">
+        <span class="who" style="width:100%">Akun contoh:</span>
+        <button type="button" class="btn ghost sm" data-u="mahasiswa" data-p="mhs123">Mahasiswa</button>
+        <button type="button" class="btn ghost sm" data-u="dosen" data-p="dosen123">Dosen</button>
+        <button type="button" class="btn ghost sm" data-u="admin" data-p="admin123">Admin lab</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ========== HALAMAN UTAMA (setelah login) ========== -->
+<section id="app" hidden>
+  <header class="top">
+    <h2>Peminjaman Ruang Lab</h2>
+    <span class="who" id="who"></span>
+    <div class="bellwrap">
+      <button class="btn ghost sm" id="bellBtn" aria-label="Notifikasi" aria-expanded="false">Notifikasi</button>
+      <span class="badge" id="badge" hidden>0</span>
+      <div class="panel" id="panel" hidden></div>
+    </div>
+    <button class="btn ghost sm" id="logout">Keluar</button>
+  </header>
+
+  <main>
+    <!-- Form peminjaman -->
+    <form class="card" id="bookForm" novalidate>
+      <h3 style="margin-bottom:16px">Ajukan peminjaman</h3>
+      <div class="field">
+        <label for="lab">Ruang lab</label>
+        <select id="lab"></select>
+      </div>
+      <div class="field">
+        <label for="date">Tanggal</label>
+        <input type="date" id="date" required>
+      </div>
+      <div class="row2 field">
+        <div><label for="start">Mulai</label><select id="start"></select></div>
+        <div><label for="end">Selesai</label><select id="end"></select></div>
+      </div>
+      <div class="field">
+        <label for="purpose">Keperluan</label>
+        <textarea id="purpose" rows="3" placeholder="Contoh: Praktikum jaringan kelas 3B"></textarea>
+      </div>
+      <div id="hint" class="hint good" role="status"></div>
+      <button class="btn" style="width:100%;margin-top:14px">Ajukan peminjaman</button>
+    </form>
+
+    <!-- Timeline jadwal harian -->
+    <div class="card">
+      <h3 id="tlTitle" style="margin-bottom:12px"></h3>
+      <div class="tl" id="tl"></div>
+      <div class="hours" id="hours"></div>
+      <div class="legend">
+        <span>Hijau: disetujui</span>
+        <span>Kuning putus-putus: menunggu</span>
+        <span>Garis biru: pilihan Anda</span>
+      </div>
+    </div>
+
+    <!-- Daftar peminjaman -->
+    <div class="card span">
+      <h3 id="listTitle" style="margin-bottom:10px"></h3>
+      <div class="tw" id="list"></div>
+    </div>
+  </main>
+</section>
+
+<!-- Tempat pesan notifikasi (toast) -->
+<div id="toasts" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
